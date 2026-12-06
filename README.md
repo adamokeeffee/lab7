@@ -25,3 +25,19 @@ the unacknowlwdged message could be returned to the queue and delivered to the o
 
 In your own words, what does an event loop do while an async function is awaiting a network operation?
 the event loop allows other tasks to run while the asynchronus function waits for the network operation to finish
+
+
+• What is the difference between two consumers sharing one queue and two subscriber queues bound to a fanout exchange?
+Two consumers sharing one queue share the workload between them. With a fanout exchange, each queue receives its own copy of the message.
+
+• When Analytics was stopped, what happened to its Ready count and to Notification processing?
+The Ready count for Analytics increased because there was no consumer processing its messages. Notification continued processing messages normally because it had its own separate queue.
+
+• What is the difference between order.* and order.#? Give an example that matches one but not the other.
+The order.* pattern matches exactly one word after order, whereas order.# matches zero or more words. For example, order.created.online matches order.# but not order.*
+
+• Why did the event_listener.py program work for different queues without new Python code?
+The program uses sys.argv to receive the queue name from the terminal. This allows the same program to listen to different queues without changing the code.
+
+• What is a poison message, and why does dead lettering require a configured route?
+A poison message is a message that repeatedly fails during processing. Dead lettering requires a configured route so RabbitMQ knows where to send rejected or expired messages
