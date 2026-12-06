@@ -10,7 +10,7 @@ RABBIT_URL = os.getenv("RABBIT_URL")
 async def main():
     connection = await aio_pika.connect_robust(RABBIT_URL)
     async with connection:
-        channel = await connection.channel()#
+        channel = await connection.channel()
         await channel.set_qos(prefetch_count=1)
         queue = await channel.declare_queue("orders_queue", durable=True)
         print("Waiting for orders...")
@@ -26,7 +26,7 @@ async def main():
                     print(f"Received order {order['order_id']}")
                     # Simulate 12 seconds of processing
                     await asyncio.sleep(12)
-                    print(f"Processed: {order['quantity']} x {order['product']}")
+                    print(f"Processed: {order['quantity']} x {order['product']} ({order['delivery_method']})")
 
 if __name__=="__main__":
     asyncio.run(main())

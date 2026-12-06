@@ -14,8 +14,9 @@ class OrderRequest(BaseModel):
     order_id: int
     product: str
     quantity: int
+    delivery_method: str
 
-@app.post("/orders", status_code=200)
+@app.post("/orders", status_code=202)
 async def submit_order(order: OrderRequest):
     connection = await aio_pika.connect_robust(RABBIT_URL)
     async with connection:
